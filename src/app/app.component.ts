@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, afterNextRender, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FooterComponent } from './components/footer/footer.component';
+import { FaviconBlinkService } from './favicon-blink.service';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +12,12 @@ import { FooterComponent } from './components/footer/footer.component';
 export class AppComponent {
   title = 'portfolio';
   showMenu = signal(false);
+
+  constructor() {
+    const favicon = inject(FaviconBlinkService);
+    // Browser-only, after the first render, so it never runs while pre-rendering.
+    afterNextRender(() => favicon.start());
+  }
 
   toggleMenu(): void {
     this.showMenu.update((open) => !open);
