@@ -1,0 +1,156 @@
+<!-- Hero -->
+<section class="bg-secondary/60">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.1fr_1fr] md:py-24">
+    <div>
+      <p class="eyebrow">Wealth with Seun</p>
+      <h1 class="mt-4 text-5xl font-black leading-[0.95] tracking-tight md:text-6xl">
+        Know what your money is worth. <span class="text-primary">In naira and in dollars.</span>
+      </h1>
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-ink/70">
+        Simple spreadsheets and plain-English lessons for Nigerians building wealth while the naira moves.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a [href]="links.lite" target="_blank" rel="noopener" class="btn-primary">
+          Get the free tracker <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a [href]="links.instagram" target="_blank" rel="noopener" class="btn-ghost">&#64;wealth.with.seun</a>
+      </div>
+      <p class="mt-4 text-sm text-ink/50">Free download on Selar. Works in Excel and Google Sheets.</p>
+    </div>
+
+    <!-- Illustrative dashboard, drawn in HTML (sample data, not a real portfolio). -->
+    <figure class="rounded-3xl border border-ink/10 bg-white p-6 shadow-xl shadow-primary/10">
+      <div class="flex items-center justify-between">
+        <p class="text-sm font-semibold">Net worth</p>
+        <span class="rounded-full bg-secondary px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-primary">Sample data</span>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-secondary/70 p-4">
+          <p class="text-xs text-ink/60">In naira</p>
+          <p class="mt-1 text-2xl font-bold tracking-tight">₦8,450,000</p>
+        </div>
+        <div class="rounded-2xl bg-secondary/70 p-4">
+          <p class="text-xs text-ink/60">In dollars</p>
+          <p class="mt-1 text-2xl font-bold tracking-tight">$5,280</p>
+        </div>
+      </div>
+      <p class="mt-6 text-xs font-semibold uppercase tracking-wider text-ink/50">Allocation</p>
+      <ul class="mt-3 space-y-3 text-sm">
+        @for (row of [{ name: 'T-bills', pct: 40 }, { name: 'Nigerian stocks', pct: 25 }, { name: 'Dollar assets', pct: 20 }, { name: 'Savings', pct: 15 }]; track row.name) {
+        <li>
+          <div class="flex justify-between"><span>{{ row.name }}</span><span class="font-mono text-ink/60">{{ row.pct }}%</span></div>
+          <div class="mt-1 h-2 overflow-hidden rounded-full bg-secondary">
+            <div class="h-full rounded-full bg-primary" [style.width.%]="row.pct"></div>
+          </div>
+        </li>
+        }
+      </ul>
+      <figcaption class="sr-only">An example tracker dashboard showing net worth in naira and dollars, and allocation across asset types.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Where to start -->
+<section class="mx-auto max-w-6xl px-6 py-20" aria-labelledby="start-heading">
+  <p class="eyebrow text-center">Start here</p>
+  <h2 id="start-heading" class="mt-3 text-center text-3xl font-black tracking-tight md:text-4xl">Where do you want to start?</h2>
+  <ul class="mt-12 grid gap-5 md:grid-cols-3">
+    @for (card of startCards; track card.step) {
+    <li class="flex flex-col rounded-3xl border border-ink/10 p-7">
+      <span class="font-mono text-sm text-primary">{{ card.step }}</span>
+      <h3 class="mt-3 text-xl font-bold">{{ card.title }}</h3>
+      <p class="mt-2 flex-grow text-ink/70">{{ card.body }}</p>
+      <a [href]="card.href" target="_blank" rel="noopener" class="mt-6 text-sm font-semibold text-primary hover:underline">
+        {{ card.cta }} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </li>
+    }
+  </ul>
+</section>
+
+<!-- Products -->
+<section class="mx-auto max-w-6xl px-6 pb-20" aria-labelledby="products-heading">
+  <h2 id="products-heading" class="sr-only">The Naira Wealth Tracker</h2>
+  <div class="grid gap-5 md:grid-cols-2">
+    <article class="flex flex-col rounded-3xl bg-secondary/70 p-8 md:p-10">
+      <p class="eyebrow">Free</p>
+      <h3 class="mt-3 text-3xl font-black tracking-tight">Naira Wealth Tracker Lite</h3>
+      <p class="mt-3 text-ink/70">Everything you need to see your whole portfolio in one place, in both currencies.</p>
+      <ul class="mt-6 flex-grow space-y-2">
+        @for (f of liteFeatures; track f) {
+        <li class="flex gap-3"><span class="text-primary" aria-hidden="true">✓</span>{{ f }}</li>
+        }
+      </ul>
+      <a [href]="links.lite" target="_blank" rel="noopener" class="btn-primary mt-8 self-start">Download free</a>
+    </article>
+
+    <article class="flex flex-col rounded-3xl bg-ink p-8 text-white md:p-10">
+      <p class="font-mono text-xs uppercase tracking-[0.35em] text-emerald-400">Pro</p>
+      <h3 class="mt-3 text-3xl font-black tracking-tight">Naira Wealth Tracker Pro</h3>
+      <p class="mt-3 text-white/70">Everything in Lite, plus the tools to plan where your money is going.</p>
+      <ul class="mt-6 flex-grow space-y-2">
+        @for (f of proFeatures; track f) {
+        <li class="flex gap-3"><span class="text-emerald-400" aria-hidden="true">✓</span>{{ f }}</li>
+        }
+      </ul>
+      <a [href]="links.pro" target="_blank" rel="noopener"
+        class="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5">
+        See price on Selar <span aria-hidden="true">&nearr;</span>
+      </a>
+      <p class="mt-3 text-xs text-white/50">One-time payment. Excel and Google Sheets. Sample data included.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Free lesson -->
+<section class="border-y border-ink/5 bg-secondary/40" aria-labelledby="lesson-heading">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2">
+    <div>
+      <p class="eyebrow">Free lesson</p>
+      <h2 id="lesson-heading" class="mt-3 text-3xl font-black tracking-tight md:text-4xl">An 18.5% T-bill pays you more than 18.5%.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ink/70">
+        Nigerian T-bills are sold at a discount. You pay less today and get the full amount at maturity, so the rate you
+        see isn't the return you earn. Here's the maths on a 364-day bill.
+      </p>
+    </div>
+    <dl class="divide-y divide-ink/10 rounded-3xl border border-ink/10 bg-white">
+      <div class="flex justify-between gap-4 p-5"><dt class="text-ink/70">Face value at maturity</dt><dd class="font-mono font-semibold">₦1,000,000</dd></div>
+      <div class="flex justify-between gap-4 p-5"><dt class="text-ink/70">Discount rate</dt><dd class="font-mono font-semibold">18.5%</dd></div>
+      <div class="flex justify-between gap-4 p-5"><dt class="text-ink/70">What you actually pay</dt><dd class="font-mono font-semibold">₦815,507</dd></div>
+      <div class="flex justify-between gap-4 p-5"><dt class="font-semibold">True yield</dt><dd class="font-mono text-lg font-bold text-primary">≈ 22.7%</dd></div>
+      <div class="flex justify-between gap-4 p-5"><dt class="text-ink/70">In dollars, if the naira weakens 5%</dt><dd class="font-mono font-semibold">≈ 16.8%</dd></div>
+    </dl>
+  </div>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 pb-10">
+    <p class="text-xs text-ink/50">Illustrative example. Rates change at every auction.</p>
+    <a routerLink="/wealth/t-bill-calculator" class="btn-primary">Try it with your own numbers <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="mx-auto max-w-3xl px-6 py-20 text-center" aria-labelledby="hi-heading">
+  <p class="eyebrow">Who's behind this</p>
+  <h2 id="hi-heading" class="mt-3 text-3xl font-black tracking-tight">Hi, I'm Seun.</h2>
+  <p class="mt-5 text-lg leading-relaxed text-ink/70">
+    I build payment software for a living. Wealth with Seun is where I share the tools and habits I use to keep my own
+    investments in check: tracking in two currencies, knowing my real returns, and planning in dollars.
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a [href]="links.lite" target="_blank" rel="noopener" class="btn-primary">Get the free tracker</a>
+    <a [href]="links.instagram" target="_blank" rel="noopener" class="btn-ghost">Follow on Instagram</a>
+  </div>
+</section>
+
+<!-- Disclaimer and business details -->
+<section class="border-t border-ink/10 bg-white">
+  <div class="mx-auto max-w-6xl space-y-2 px-6 py-8 text-xs leading-relaxed text-ink/55">
+    <p>
+      <strong class="font-semibold text-ink/70">Education, not financial advice.</strong> Everything here is general
+      information to help you understand and organise your own money. It isn't a recommendation to buy or sell any
+      investment. Do your own research or speak to a licensed adviser before investing.
+    </p>
+    <p>
+      Products by Tanjiro Labs. Questions: <a [href]="'mailto:' + links.email" class="underline">{{ links.email }}</a>
+    </p>
+  </div>
+</section>

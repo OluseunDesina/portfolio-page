@@ -1,0 +1,121 @@
+<section class="bg-secondary/60">
+  <div class="mx-auto max-w-6xl px-6 pt-10 pb-16">
+    <nav class="flex items-center gap-2 text-sm text-ink/60" aria-label="Breadcrumb">
+      <a routerLink="/wealth" class="hover:text-primary">Wealth with Seun</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span class="text-primary" aria-current="page">T-bill calculator</span>
+    </nav>
+
+    <p class="eyebrow mt-10">Free tool</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-black leading-[0.95] tracking-tight md:text-6xl">
+      T-bill calculator: <span class="text-primary">what you'll really earn.</span>
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg text-ink/70">
+      Nigerian T-bills are quoted as a discount rate, which understates your return. Enter the rate from your bank or
+      the CBN auction to see what you pay today, what you earn and your true yield, in naira and in dollars.
+    </p>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-[1fr_1.1fr]">
+      <!-- Inputs -->
+      <form class="flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white p-6 md:p-8" (submit)="$event.preventDefault()">
+        <div class="flex flex-col gap-1">
+          <label for="face" class="text-sm font-medium">Amount at maturity (face value)</label>
+          <div class="flex items-center rounded-xl border border-ink/15 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+            <span class="pl-3 text-ink/50" aria-hidden="true">₦</span>
+            <input id="face" type="number" inputmode="decimal" min="1" step="1000" [value]="faceValue()"
+              (input)="faceValue.set(read($event))" class="h-11 w-full rounded-xl px-2 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="rate" class="text-sm font-medium">Discount rate</label>
+          <div class="flex items-center rounded-xl border border-ink/15 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+            <input id="rate" type="number" inputmode="decimal" min="0.1" max="99" step="0.1" [value]="discountRatePct()"
+              (input)="discountRatePct.set(read($event))" class="h-11 w-full rounded-xl px-3 focus:outline-none">
+            <span class="pr-3 text-ink/50" aria-hidden="true">%</span>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="text-sm font-medium">Tenor</legend>
+          <div class="mt-1 grid grid-cols-3 gap-2">
+            @for (t of tenors; track t) {
+            <label class="cursor-pointer">
+              <input type="radio" name="tenor" class="peer sr-only" [value]="t" [checked]="tenorDays() === t" (change)="tenorDays.set(t)">
+              <span class="block rounded-xl border border-ink/15 py-2.5 text-center text-sm font-medium peer-checked:border-primary peer-checked:bg-primary peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-primary/40">
+                {{ t }} days
+              </span>
+            </label>
+            }
+          </div>
+        </fieldset>
+
+        <div class="flex flex-col gap-1">
+          <label for="fx" class="text-sm font-medium">How much the naira might weaken in a year</label>
+          <div class="flex items-center rounded-xl border border-ink/15 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+            <input id="fx" type="number" inputmode="decimal" min="0" max="99" step="0.5" [value]="nairaWeakeningPct()"
+              (input)="nairaWeakeningPct.set(read($event))" class="h-11 w-full rounded-xl px-3 focus:outline-none">
+            <span class="pr-3 text-ink/50" aria-hidden="true">%</span>
+          </div>
+          <p class="text-xs text-ink/50">Your own guess against the dollar. We scale it to the bill's tenor. Use 0 to ignore exchange rates.</p>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div class="rounded-3xl bg-ink p-6 text-white md:p-8" aria-live="polite">
+        @if (result(); as r) {
+        <p class="text-sm text-white/60">True yield (annualised)</p>
+        <p class="mt-1 text-6xl font-black tracking-tight text-emerald-400">{{ pct(r.trueYield) }}</p>
+        <p class="mt-2 text-sm text-white/60">vs a quoted discount rate of {{ discountRatePct() }}%</p>
+
+        <dl class="mt-8 divide-y divide-white/10 border-y border-white/10">
+          <div class="flex justify-between gap-4 py-4"><dt class="text-white/70">You pay today</dt><dd class="font-mono font-semibold">{{ money(r.price) }}</dd></div>
+          <div class="flex justify-between gap-4 py-4"><dt class="text-white/70">You get back in {{ tenorDays() }} days</dt><dd class="font-mono font-semibold">{{ money(faceValue()) }}</dd></div>
+          <div class="flex justify-between gap-4 py-4"><dt class="text-white/70">Interest earned</dt><dd class="font-mono font-semibold">{{ money(r.interest) }}</dd></div>
+          <div class="flex justify-between gap-4 py-4"><dt class="text-white/70">Return over {{ tenorDays() }} days</dt><dd class="font-mono font-semibold">{{ pct(r.periodReturn) }}</dd></div>
+          <div class="flex justify-between gap-4 py-4"><dt class="text-white/70">Return in dollars over {{ tenorDays() }} days</dt><dd class="font-mono font-semibold" [class.text-red-300]="r.dollarPeriodReturn < 0">{{ pct(r.dollarPeriodReturn) }}</dd></div>
+        </dl>
+        } @else {
+        <p class="text-lg font-semibold">Check your numbers</p>
+        <p class="mt-2 text-white/70">Enter an amount above zero and a discount rate between 0 and 100% to see your results.</p>
+        }
+
+        <a [href]="links.lite" target="_blank" rel="noopener"
+          class="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5">
+          Track all your investments free <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-6 py-16" aria-labelledby="how-heading">
+  <p class="eyebrow">How it works</p>
+  <h2 id="how-heading" class="mt-3 text-3xl font-black tracking-tight">Why the true yield is higher</h2>
+  <div class="mt-5 space-y-4 text-lg leading-relaxed text-ink/75">
+    <p>
+      A T-bill doesn't pay interest along the way. You buy it below its face value and get the full face value back at
+      maturity. The discount rate is worked out on the face value, but your money in is the lower price you paid, so
+      your actual return is higher than the quoted rate.
+    </p>
+    <p class="rounded-2xl bg-secondary/70 p-5 font-mono text-base text-ink">
+      Price = Face value × (1 − rate × days ÷ 365)<br>
+      True yield = (Face value − Price) ÷ Price × 365 ÷ days
+    </p>
+    <p>
+      The dollar figure divides your naira growth by how much the naira weakens over the same period (your yearly guess, scaled to the tenor), to show whether
+      your money grew in real terms against the dollar.
+    </p>
+  </div>
+  <p class="mt-8 text-sm text-ink/60">
+    Want to track T-bills alongside the rest of your portfolio, with a monthly log and a dollar retirement target?
+    <a [href]="links.pro" target="_blank" rel="noopener" class="font-semibold text-primary underline">See the Pro tracker</a>.
+  </p>
+</section>
+
+<section class="border-t border-ink/10">
+  <p class="mx-auto max-w-6xl px-6 py-8 text-xs leading-relaxed text-ink/55">
+    <strong class="font-semibold text-ink/70">Education, not financial advice.</strong> Results are estimates before
+    any bank, broker or custody fees, and actual auction rates vary. This isn't a recommendation to buy any investment.
+  </p>
+</section>

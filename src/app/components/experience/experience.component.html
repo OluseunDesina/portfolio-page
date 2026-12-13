@@ -1,0 +1,21 @@
+<section id="experience" class="py-16 px-10 bg-white dark:bg-slate-900">
+  <p class="text-3xl font-semibold text-primary text-center underline">Career</p>
+  <h2 class="mb-10 text-4xl lg:text-6xl font-extrabold text-center dark:text-white">Experience</h2>
+
+  <ol class="max-w-3xl mx-auto flex flex-col gap-8 border-l-2 border-primary/30 pl-6">
+    @for (entry of experience; track entry.company) {
+    <li>
+      <p class="text-sm font-mono text-primary">{{ entry.dateRange }}</p>
+      <h3 class="text-xl font-bold dark:text-white">{{ entry.role }} · {{ entry.company }}</h3>
+      @if (entry.location) {
+      <p class="text-sm italic dark:text-white/70">{{ entry.location }}</p>
+      }
+      <ul class="list-disc list-inside mt-2 space-y-1 dark:text-white/90">
+        @for (highlight of entry.highlights; track highlight) {
+        <li>{{ highlight }}</li>
+        }
+      </ul>
+    </li>
+    }
+  </ol>
+</section>

@@ -1,19 +1,80 @@
-/* You can add global styles to this file, and also import other style files */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-body {
-  font-family: "Barlow", cursive;
+:root {
+  // Space-separated RGB so Tailwind opacity modifiers (text-primary/40) work
+  // via rgb(var(...) / <alpha-value>) in tailwind.config.js.
+  --color-primary: 35 70 216; // #2346D8 cobalt blue (portfolio accent)
+  --color-secondary: 238 242 255; // #EEF2FF pale blue tint
+  --color-ink: 10 10 10; // #0A0A0A
 }
 
-// <uniquifier>: Use a unique and descriptive class name
-// <weight>: Use a value from 400 to 700
+// The /wealth page swaps the accent to a money green while reusing every
+// component class, so the two pages feel related but distinct.
+.theme-wealth {
+  --color-primary: 15 123 74; // #0F7B4A
+  --color-secondary: 236 248 241; // #ECF8F1
+}
 
-.text-edu {
-  font-family: "Edu AU VIC WA NT Pre", cursive;
-  font-optical-sizing: auto;
-  // font-weight: <weight>;
-  font-style: normal;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Geist", system-ui, sans-serif;
+  color: rgb(var(--color-ink));
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+// Small letter-spaced section label, e.g. "S E L E C T E D  W O R K".
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.35em] text-primary;
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-sm font-medium text-primary transition hover:-translate-y-0.5 hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
+// Outlined display type used in the scrolling stack strip.
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--color-ink) / 0.18);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
